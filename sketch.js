@@ -87,9 +87,8 @@ function draw(){
 }
 
 function mouseDragged(){
-    if (gameState!=="launched"){
+    if (gameState!=="launched" && birds.length > 0){
         Matter.Body.setPosition(birds[birds.length-1].body, {x: mouseX , y: mouseY});
-        Matter.Body.applyForce(birds[birds.length-1].body,birds[birds.length-1].body.position,{x:5,y:5})
     }
 }
 
@@ -102,25 +101,29 @@ function mouseReleased(){
 
 function keyPressed(){
     if(keyCode === 32 && gameState==="launched" ){
-     if(birds.length>=0){
+     if(birds.length>0){
         slingshot.attach(birds[birds.length-1].body);
        Matter.Body.setPosition(birds[birds.length-1].body,{x:200,y:50})
-       gameState="onsling"
+       gameState="onSling"
      }
     }
 }
 async function getBackroundimage (){
-
+try {
 var responce= await fetch( "http://worldtimeapi.org/api/timezone/Asia/Kolkata")
 var jasondata = await responce.json()
 var datetime =jasondata.datetime
 var hour =datetime.slice(11,13)
 if (hour>=06 &&  hour <=19){
 
-bg = "sprites/bg.png";
+bg = "bg.png";
 }
 else{
-    bg= "sprites/bg2.jpg";
+    bg= "bg2.jpg";
+}
+} catch (error) {
+    console.log("Failed to fetch time, using default background");
+    bg = "bg.png"; // Default to day background
 }
 backgroundImg=loadImage(bg)
 }
